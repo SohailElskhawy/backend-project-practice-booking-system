@@ -19,11 +19,13 @@
     "typeorm": "^0.3.28"
   },
   "devDependencies": {
+    "@prisma/client": "^7.4.2",
     "@types/bcryptjs": "^2.4.6",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^25.3.3",
     "nodemon": "^3.1.14",
+    "prisma": "^7.4.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   }

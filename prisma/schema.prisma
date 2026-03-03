@@ -1,0 +1,67 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/prisma"
+  previewFeatures = ["partialIndexes"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String     @id @default(uuid())
+  email     String     @unique
+  passwordHash String
+  role      Role       @default(MEMBER)
+  bookings  Booking[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@map("users")
+}
+
+model Desk {
+  id        String     @id @default(uuid())
+  label     String     @unique
+  type      DeskType   @default(STANDARD)
+  isActive  Boolean    @default(true)
+  bookings  Booking[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@map("desks")
+}
+
+model Booking {
+  id           String     @id @default(uuid())
+  userId       String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deskId       String
+  desk         Desk       @relation(fields: [deskId], references: [id], onDelete: Cascade)
+  bookingDate  DateTime   @db.Date
+  status       BookingStatus @default(ACTIVE)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@unique([deskId, bookingDate], where: { status: "ACTIVE" })
+  @@map("bookings")
+}
+
+enum Role {
+  ADMIN
+  MEMBER
+}
+
+enum DeskType {
+  STANDARD
+  STANDING
+  QUIET_ZONE
+}
+
+enum BookingStatus {
+  ACTIVE
+  CANCELLED
+}
