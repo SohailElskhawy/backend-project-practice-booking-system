@@ -14,8 +14,7 @@
         "resolveJsonModule": true,
         "declaration": true,
         "declarationMap": true,
-        "sourceMap": true,
-        "types": ["node"]
+        "sourceMap": true
     },
     "include": [
         "src"
@@ -23,4 +22,7 @@
     "exclude": [
         "node_modules"
     ],
+    "ts-node": {
+        "files": true
+    }
 }

@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import { RegisterDTO } from "../dtos/auth/registerDTO";
 import { prisma } from "./prismaService";
-import { generateAccessToken, generateRefreshToken } from "../utils/jwt";
+import { generateAccessToken } from "../utils/jwt";
 import { LoginDTO } from "../dtos/auth/loginDTO";
 import { AppError, ERROR_CODES } from "../utils/AppError";
 
@@ -34,8 +34,6 @@ export const register = async (userData: RegisterDTO) => {
         role: newUser.role,
     });
 
-    const refreshToken = generateRefreshToken(newUser.id);
-
     return {
         user: {
             id: newUser.id,
@@ -43,7 +41,6 @@ export const register = async (userData: RegisterDTO) => {
             name: newUser.name,
         },
         accessToken,
-        refreshToken,
     };
 };
 
@@ -76,8 +73,6 @@ export const login = async (loginData: LoginDTO) => {
         role: user.role,
     });
 
-    const refreshToken = generateRefreshToken(user.id);
-
     return {
         user: {
             id: user.id,
@@ -85,6 +80,5 @@ export const login = async (loginData: LoginDTO) => {
             name: user.name,
         },
         accessToken,
-        refreshToken,
     };
 };
