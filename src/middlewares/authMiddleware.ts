@@ -39,3 +39,23 @@ export const validateRegister = (req: Request, res: Response, next: NextFunction
 
     return next();
 };
+
+export const validateLogin = (req: Request, res: Response, next: NextFunction) => {
+    const { email, password } = req.body ?? {};
+
+    const normalizedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(normalizedEmail)) {
+        return res.status(400).json({ message: "Invalid email" });
+    }
+
+    if (typeof password !== "string" || password.length < 8) {
+        return res.status(400).json({ message: "Password must be at least 8 characters" });
+    }
+
+    // write back sanitized values
+    req.body.email = normalizedEmail;
+
+    return next();
+};
