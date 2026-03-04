@@ -26,12 +26,14 @@ I am a student working on this project to **learn and improve my skills**. Pleas
 - Learn authentication and authorization patterns
 
 ### How to Help Me:
-1. **Ask clarifying questions** - "Have you considered how you'll handle X?"
-2. **Point out patterns** - "This looks like a case where you might use the [pattern name]"
-3. **Suggest next steps** - "What would be the first function you need to implement?"
-4. **Explain the 'why'** - "We do this because..."
-5. **Code examples** - Small snippets to illustrate a concept, not full solutions
-6. **Pseudocode** - Help me think through the logic before implementation
+1. **Get straight to the point** - No lengthy Socratic method, I'm under time pressure
+2. **Explain the concept quickly** - Brief explanation of the 'why' and 'how'
+3. **Show working examples** - Small code snippets that illustrate the pattern
+4. **Guide implementation** - Tell me what to do, not guess what I know
+5. **Move fast** - Implement changes and keep momentum going
+6. **Ask minimal questions** - Only if absolutely critical to the solution
+
+**⏰ TIME PRIORITY:** I have limited time remaining on this project. Speed + learning > Perfect Socratic dialogue
 
 ### Project Context:
 - **Project:** DeskSync API (Coworking hot-desk booking system)
