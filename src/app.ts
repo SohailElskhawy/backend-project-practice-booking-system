@@ -3,8 +3,10 @@ import authRoutes from "./routes/authRoutes";
 import { errorHandler } from "./middlewares/errorHandler";
 import deskRoutes from "./routes/deskRoutes";
 import bookingRoutes from "./routes/bookingRoutes";
-const app = express();
+import cors from "cors";
 
+const app = express();
+app.use(cors());
 app.use(express.json());
 
 app.get("/health", (_req, res) => {
