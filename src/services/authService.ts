@@ -82,3 +82,42 @@ export const login = async (loginData: LoginDTO) => {
         accessToken,
     };
 };
+
+export const adminLogin = async (loginData: LoginDTO) => {
+    const user = await prisma.user.findUnique({
+        where: { email: loginData.email },
+        select: {
+            id: true,
+            email: true,
+            name: true,
+            role: true,
+            passwordHash: true,
+        },
+    });
+
+    if (!user || user.role !== "ADMIN") {
+        throw new AppError("Invalid email or password", 401, ERROR_CODES.INVALID_CREDENTIALS);
+    }
+
+    const isPasswordValid = await bcrypt.compare(loginData.password, user.passwordHash);
+
+    if (!isPasswordValid) {
+        throw new AppError("Invalid email or password", 401, ERROR_CODES.INVALID_CREDENTIALS);
+    }
+
+    const accessToken = generateAccessToken({
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        role: user.role,
+    });
+
+    return {
+        user: {
+            id: user.id,
+            email: user.email,
+            name: user.name,
+        },
+        accessToken,
+    };
+}

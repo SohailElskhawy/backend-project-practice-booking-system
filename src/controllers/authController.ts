@@ -41,3 +41,22 @@ export const login = async (
         return next(error);
     }
 };
+
+export const adminLogin = async (
+    req: Request<{}, {}, LoginDTO>,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const loginData = req.body;
+        const result = await authService.adminLogin(loginData);
+        res.status(200).json({ 
+            message: "Admin login successful", 
+            user: result.user,
+            accessToken: result.accessToken,
+        });
+    }
+    catch (error) {
+        return next(error);
+    }
+};
