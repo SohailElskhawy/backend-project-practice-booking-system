@@ -35,3 +35,17 @@ export const validateDateQuery = (req: Request, res: Response, next: NextFunctio
 
     next();
 }
+
+export const bookingValidation = (req: Request, res: Response, next: NextFunction) => {
+    const { deskId, date } = req.body;
+
+    if (!deskId || typeof deskId !== "string") {
+        return next(new AppError("deskId is required and must be a string", 400));
+    }
+
+    if (!date || typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        return next(new AppError("date is required and must be a valid date in YYYY-MM-DD format", 400));
+    }
+
+    next();
+}
